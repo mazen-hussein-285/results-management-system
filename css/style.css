@@ -1,0 +1,61 @@
+body {
+  background: #fdf6f0;
+  color: #4a3b47;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+.hero {
+  text-align: center;
+  padding: .5rem 0 .5rem;
+}
+.hero h1 {
+  font-size: 1.6rem;
+  color: #a1547a;
+  margin-bottom: .2rem;
+}
+.hero p { color: #9a8795; font-size: .9rem; }
+
+.card {
+  background: #fff;
+  border: 1px solid #f0dde6;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(200, 150, 180, .12);
+}
+.card h2 {
+  font-size: 1.05rem;
+  color: #a1547a;
+  margin-bottom: 1rem;
+}
+
+.form-label { font-size: .85rem; color: #7a6677; }
+.form-control {
+  border: 1px solid #ead7e3;
+  border-radius: 12px;
+  background: #fffafc;
+}
+.form-control:focus {
+  border-color: #c9a4e0;
+  box-shadow: 0 0 0 .2rem rgba(201, 164, 224, .3);
+}
+
+.btn { border-radius: 12px; padding: .6rem 1rem; border: 0; }
+.btn-main { background: #e58fb3; color: #fff; }
+.btn-main:hover { background: #d97aa2; color: #fff; }
+.btn-mercy { background: #e7d9f5; color: #6b4a8f; }
+.btn-mercy:hover { background: #d9c4ee; color: #55397a; }
+
+#errorBox { color: #c0392b; font-size: .9rem; }
+#errorBox:not(:empty) {
+  background: #fdecee;
+  border-radius: 10px;
+  padding: .55rem .8rem;
+}
+
+.student-item {
+  padding: .5rem 0;
+  border-bottom: 1px solid #f6e8ee;
+}
+.student-item:last-child { border-bottom: 0; }
+
+.report-line { margin-bottom: .4rem; }
+.report-line b { color: #a1547a; }
