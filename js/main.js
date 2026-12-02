@@ -76,8 +76,14 @@ function escapeHtml(text) {
 }
 
 function renderStudents() {
+  document.getElementById("countStat").textContent = studentsList.length;
   studentsBox.innerHTML = studentsList
-    .map((s, i) => `<div class="student-item">${i + 1}. ${escapeHtml(s.name)}</div>`)
+    .map((s) => `
+      <div class="student-item">
+        <span class="avatar">${escapeHtml(s.name.charAt(0))}</span>
+        <span class="student-name">${escapeHtml(s.name)}</span>
+        <span class="student-avg">${s.getAverage().toFixed(1)}</span>
+      </div>`)
     .join("");
 }
 
@@ -123,14 +129,16 @@ mercyBtn.onclick = function () {
   const overall = adjusted.length > 0 ? total / adjusted.length : 0;
 
   const namesHtml = adjusted.length > 0
-    ? `<ul class="mb-0">${adjusted
-        .map((s) => `<li>${escapeHtml(s.name)} (${s.newAverage.toFixed(2)})</li>`)
+    ? `<ul class="mercy-list">${adjusted
+        .map((s) => `<li><span>${escapeHtml(s.name)}</span><b>${s.newAverage.toFixed(2)}</b></li>`)
         .join("")}</ul>`
-    : "<span class=\"text-muted\">لا يوجد</span>";
+    : "<span class=\"empty\">لا يوجد</span>";
 
   reportBox.innerHTML = `
-    <div class="report-line"><strong>عدد الطلاب المتعثرين:</strong> ${adjusted.length}</div>
-    <div class="report-line"><strong>الأسماء:</strong> ${namesHtml}</div>
-    <div class="report-line"><strong>المتوسط العام بعد الرأفة:</strong> <b>${overall.toFixed(2)}</b></div>
+    <div class="report-grid">
+      <div class="report-card"><small>عدد الطلاب المتعثرين</small><strong>${adjusted.length}</strong></div>
+      <div class="report-card accent"><small>المتوسط العام بعد الرأفة</small><strong>${overall.toFixed(2)}</strong></div>
+    </div>
+    <div class="report-names"><small>الأسماء</small>${namesHtml}</div>
   `;
 };
